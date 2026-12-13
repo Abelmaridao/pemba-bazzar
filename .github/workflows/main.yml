@@ -1,14 +1,13 @@
-# Publicação automática do Pemba Bazaar.
-# Colocar no GitHub com o caminho:  .github/workflows/deploy.yml
-# Cada vez que guardar alterações no ramo "main", este fluxo:
-#   1) cria/atualiza as tabelas da base de dados D1 (schema.sql) e publica o servidor (worker.js) na Cloudflare;
-#   2) publica o site no GitHub Pages.
+#Publicação automática do Pemba Bazaar.
+# Caminho no GitHub:  .github/workflows/main.yml
 #
-# Antes de usar, crie estes "Secrets" no repositório (Settings -> Secrets and variables -> Actions -> New repository secret):
-#   CLOUDFLARE_API_TOKEN   token da Cloudflare (modelo "Edit Cloudflare Workers" + permissão D1 Edit)
-#   CLOUDFLARE_ACCOUNT_ID  ID da conta Cloudflare (aparece no painel, na barra lateral direita)
-#   JWT_SECRET             frase longa e aleatória (mínimo 16 caracteres)
-# E em Settings -> Pages -> Source, escolha "GitHub Actions".
+# Antes de usar:
+#  1) Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+#  2) Settings -> Secrets and variables -> Actions -> New repository secret:
+#       CLOUDFLARE_API_TOKEN   (permissões: Workers Scripts Edit + D1 Edit)
+#       CLOUDFLARE_ACCOUNT_ID
+#       JWT_SECRET             (frase longa e aleatória, mínimo 16 caracteres)
+#  3) No wrangler.toml, trocar COLE_AQUI_O_ID_DA_BASE_DE_DADOS pelo Database ID da base D1 "pemba-bazaar".
 
 name: Publicar Pemba Bazaar
 
@@ -30,19 +29,38 @@ jobs:
   servidor:
     name: Servidor (Cloudflare)
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
     steps:
       - uses: actions/checkout@v4
-      - name: Atualizar base de dados e publicar o Worker
+
+      - name: Verificar configuração
+        run: |
+          erro=0
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID JWT_SECRET; do
+            if [ -z "${!v}" ]; then echo "::error::Falta criar o Secret $v (Settings > Secrets and variables > Actions)."; erro=1; fi
+          done
+          if grep -q "COLE_AQUI" wrangler.toml; then echo "::error::Falta preencher o database_id no wrangler.toml."; erro=1; fi
+          if [ ${#JWT_SECRET} -lt 16 ]; then echo "::error::O JWT_SECRET deve ter pelo menos 16 caracteres."; erro=1; fi
+          exit $erro
+
+      - name: Criar/atualizar tabelas da base de dados (D1)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          preCommands: npx wrangler d1 execute pemba-bazaar --remote --file=schema.sql
+          command: d1 execute pemba-bazaar --remote --file=schema.sql
+
+      - name: Publicar o Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
           secrets: |
             JWT_SECRET
-        env:
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}
 
   site:
     name: Site (GitHub Pages)
