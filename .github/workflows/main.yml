@@ -1,0 +1,60 @@
+# Publicação automática do Pemba Bazaar.
+# Colocar no GitHub com o caminho:  .github/workflows/deploy.yml
+# Cada vez que guardar alterações no ramo "main", este fluxo:
+#   1) cria/atualiza as tabelas da base de dados D1 (schema.sql) e publica o servidor (worker.js) na Cloudflare;
+#   2) publica o site no GitHub Pages.
+#
+# Antes de usar, crie estes "Secrets" no repositório (Settings -> Secrets and variables -> Actions -> New repository secret):
+#   CLOUDFLARE_API_TOKEN   token da Cloudflare (modelo "Edit Cloudflare Workers" + permissão D1 Edit)
+#   CLOUDFLARE_ACCOUNT_ID  ID da conta Cloudflare (aparece no painel, na barra lateral direita)
+#   JWT_SECRET             frase longa e aleatória (mínimo 16 caracteres)
+# E em Settings -> Pages -> Source, escolha "GitHub Actions".
+
+name: Publicar Pemba Bazaar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pemba-bazaar
+  cancel-in-progress: true
+
+jobs:
+  servidor:
+    name: Servidor (Cloudflare)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atualizar base de dados e publicar o Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          preCommands: npx wrangler d1 execute pemba-bazaar --remote --file=schema.sql
+          command: deploy
+          secrets: |
+            JWT_SECRET
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+
+  site:
+    name: Site (GitHub Pages)
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
