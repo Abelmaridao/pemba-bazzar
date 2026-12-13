@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Criar conta — Pemba Bazaar</title>
+<meta name="description" content="Crie a sua conta gratuita no Pemba Bazaar.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="register">
+<div id="header"></div>
+<main id="main" class="container"><div class="auth-wrap"><div class="card auth-card" style="width:min(560px,100%)">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="36" height="36"><span>Pemba <b>Bazaar</b></span></a>
+  <h1>Criar conta</h1><p class="muted">É grátis e demora um minuto.</p>
+  <div id="form-msg"></div>
+  <form id="register-form" novalidate>
+    <label>Nome completo<input name="name" autocomplete="name" maxlength="60" required></label>
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <label>Telefone<input type="tel" name="phone" autocomplete="tel" maxlength="20" placeholder="+244 923 000 000" required></label>
+    <label>Localização<input name="location" list="provinces" maxlength="80" placeholder="Província ou cidade" required></label>
+    <datalist id="provinces"></datalist>
+    <div style="margin-bottom:14px"><label style="margin-bottom:0">Quero usar o Pemba Bazaar como…</label>
+      <div class="seg"><label><input type="radio" name="role" value="comprador"><span>Comprador</span></label><label><input type="radio" name="role" value="vendedor"><span>Vendedor</span></label><label><input type="radio" name="role" value="ambos" checked><span>Ambos</span></label></div></div>
+    <label>Palavra-passe<input type="password" name="password" autocomplete="new-password" minlength="8" required><small class="muted" style="font-weight:400">Mínimo 8 caracteres, com letras e números.</small></label>
+    <label>Confirmar palavra-passe<input type="password" name="password2" autocomplete="new-password" required></label>
+    <label>Fotografia de perfil (opcional)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><div id="photo-prev" style="margin:-6px 0 12px"></div>
+    <div class="pay-notice">ℹ️ <span>Os pagamentos são realizados diretamente entre compradores e vendedores. O Pemba Bazaar não recebe nem processa pagamentos.</span></div>
+    <label class="check"><input type="checkbox" name="terms"> Compreendo que os pagamentos são feitos diretamente entre comprador e vendedor e comprometo-me a usar a plataforma com respeito e honestidade.</label>
+    <button class="btn primary block lg">Criar conta</button>
+  </form>
+  <p style="margin:16px 0 0;text-align:center">Já tem conta? <a href="login.html">Entrar</a></p>
+</div></div></main>
+<div id="footer"></div>
+<div id="bottomnav"></div>
+<div id="toasts"></div>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo — Pemba Bazaar</title><link rel="icon" href="logo.svg" type="image/svg+xml"></head>
+<body style="font-family:system-ui;text-align:center;padding:20vh 20px;color:#12201f">
+<p>A abrir a demonstração do Pemba Bazaar…</p>
+<script>
+try {
+  localStorage.setItem('pb_mode', 'demo');
+  
+} catch (e) { document.body.textContent = 'O navegador bloqueou o armazenamento local.'; }
+location.replace('index.html');
+</script></body></html>

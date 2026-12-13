@@ -1,0 +1,19 @@
+# Configuração do Worker (API) do Pemba Bazaar na Cloudflare.
+name = "pemba-bazaar-api"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pemba-bazaar"
+database_id = "COLE_AQUI_O_ID_DA_BASE_DE_DADOS"
+
+[vars]
+# E-mails dos administradores (separados por vírgula). Quem se registar com um destes e-mails vê o painel de administração.
+ADMIN_EMAILS = "o-seu-email@exemplo.com"
+# Endereço do seu site no GitHub Pages (sem barra no fim). Só este site pode usar a API.
+ALLOWED_ORIGIN = "https://SEU-UTILIZADOR.github.io"
+# Endereço completo da app (usado nos links de recuperação de palavra-passe).
+SITE_URL = "https://SEU-UTILIZADOR.github.io/NOME-DO-REPOSITORIO"
+# Opcional (só se ativar o envio de e-mails com Resend): remetente.
+# MAIL_FROM = "Pemba Bazaar <no-reply@seudominio.com>"

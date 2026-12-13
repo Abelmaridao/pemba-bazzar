@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrar — Pemba Bazaar</title>
+<meta name="description" content="Entre na sua conta Pemba Bazaar.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="login">
+<div id="header"></div>
+<main id="main" class="container"><div class="auth-wrap"><div class="card auth-card">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="36" height="36"><span>Pemba <b>Bazaar</b></span></a>
+  <h1>Entrar</h1><p class="muted">Bem-vindo de volta! Entre para conversar com vendedores e gerir os seus anúncios.</p>
+  <div id="form-msg"></div>
+  <form id="login-form" novalidate>
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <label>Palavra-passe<input type="password" name="password" autocomplete="current-password" required></label>
+    <p style="margin:-4px 0 14px"><a href="#" id="forgot">Esqueceu a palavra-passe?</a></p>
+    <button class="btn primary block lg">Entrar</button>
+  </form>
+  <p style="margin:16px 0 0;text-align:center">Ainda não tem conta? <a href="register.html">Criar conta</a></p>
+  <div id="demo-box" class="demo-accounts" hidden></div>
+</div></div></main>
+<div id="footer"></div>
+<div id="bottomnav"></div>
+<div id="toasts"></div>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
